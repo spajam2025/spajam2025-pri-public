@@ -1,0 +1,23 @@
+{
+    "[go]": {
+        "editor.insertSpaces": false,
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "go.useLanguageServer": true,
+    "go.toolsManagement.autoUpdate": true,
+    "gopls": {
+        "semanticTokens": true,
+        "analyses": {
+            "unusedparams": true,
+            "ST1000": false,
+            "ST1003": false,
+            "ST1020": false,
+            "ST1022": false
+        },
+        "staticcheck": true,
+        "ui.semanticTokens": true,
+    },
+}

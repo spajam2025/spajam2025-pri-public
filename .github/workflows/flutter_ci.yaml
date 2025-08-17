@@ -1,0 +1,40 @@
+name: Flutter CI (app)
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+
+jobs:
+  analyze-and-verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@v1
+
+      - name: Install FVM
+        run: |
+          dart pub global activate fvm
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+
+      - name: Use Flutter stable via FVM
+        run: |
+          fvm use stable --force
+          fvm flutter --version
+
+      - name: Install dependencies
+        run: fvm flutter pub get
+
+      - name: Analyze with Flutter
+        run: fvm flutter analyze
+
+      - name: Check formatting (no changes should be needed)
+        run: fvm dart format lib/ --set-exit-if-changed
+
